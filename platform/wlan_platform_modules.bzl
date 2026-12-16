@@ -88,8 +88,8 @@ def _define_modules_for_target_variant(target, variant):
 
     if target != "sa510m" and target != "sa510m.1g":
         kernel_build = select({
-            "//build/qcom_build_extensions:qtisocrepo_true": "//soc-repo:{}_base_kernel".format(tv),
-            "//build/qcom_build_extensions:qtisocrepo_false": "//msm-kernel:{}".format(tv),
+            "//build/kernel/kleaf:socrepo_true": "//soc-repo:{}_base_kernel".format(tv),
+            "//build/kernel/kleaf:socrepo_false": "//msm-kernel:{}".format(tv),
         })
     else:
         kernel_build = "//msm-kernel:{}".format(tv)
@@ -127,11 +127,11 @@ def _define_modules_for_target_variant(target, variant):
             ]
         if target != "sa510m" and target != "sa510m.1g":
             deps += select({
-                   "//build/qcom_build_extensions:qtisocrepo_true": [
+                   "//build/kernel/kleaf:socrepo_true": [
                       "//soc-repo:all_headers",
                       "//soc-repo:{}/drivers/soc/qcom/qmi_helpers".format(tv),
                    ],
-                   "//build/qcom_build_extensions:qtisocrepo_false": [
+                   "//build/kernel/kleaf:socrepo_false": [
                       "//msm-kernel:all_headers",
                    ],
             })
@@ -140,15 +140,15 @@ def _define_modules_for_target_variant(target, variant):
 
         if target != "autogvm" and target != "x1e80100" and target != "sdxkova" and target != "art" and target != "sa510m" and target != "sa510m.1g":
             deps += select({
-                  "//build/qcom_build_extensions:qtisocrepo_true": [
+                  "//build/kernel/kleaf:socrepo_true": [
                     "//vendor/qcom/opensource/securemsm-kernel:{}_smcinvoke_dlkm".format(tv),
                 ],
-                    "//build/qcom_build_extensions:qtisocrepo_false": [],
+                    "//build/kernel/kleaf:socrepo_false": [],
             })
 
         if target != "x1e80100" and target != "sdxkova" and target != "sa510m" and target != "sa510m.1g":
             deps += select({
-                  "//build/qcom_build_extensions:qtisocrepo_true": [
+                  "//build/kernel/kleaf:socrepo_true": [
                     "//soc-repo:{}/kernel/trace/qcom_ipc_logging".format(tv),
                     "//soc-repo:{}/drivers/soc/qcom/qcom_ramdump".format(tv),
                     "//soc-repo:{}/drivers/soc/qcom/socinfo".format(tv),
@@ -162,13 +162,13 @@ def _define_modules_for_target_variant(target, variant):
                     "//soc-repo:{}/drivers/soc/qcom/qcom_aoss".format(tv),
                     "//soc-repo:{}/drivers/pci/controller/pci-msm-drv".format(tv),
                 ],
-                    "//build/qcom_build_extensions:qtisocrepo_false": [],
+                    "//build/kernel/kleaf:socrepo_false": [],
             })
             deps += select({
-                  "//build/qcom_build_extensions:qtisocrepo_true": [
+                  "//build/kernel/kleaf:socrepo_true": [
                     "//soc-repo:{}/drivers/soc/qcom/minidump".format(tv),
                 ],
-                    "//build/qcom_build_extensions:qtisocrepo_false": [],
+                    "//build/kernel/kleaf:socrepo_false": [],
             })
         ddk_module(
             name = "{}_cnss2".format(tv),
@@ -214,7 +214,7 @@ def _define_modules_for_target_variant(target, variant):
         _define_platform_config_rule(module, target, variant)
         defconfig = ":{}/{}_defconfig_generate_{}".format(module, tv, variant)
         deps = select({
-               "//build/qcom_build_extensions:qtisocrepo_true": [
+               "//build/kernel/kleaf:socrepo_true": [
                 "//soc-repo:all_headers",
                 "//soc-repo:{}/kernel/trace/qcom_ipc_logging".format(tv),
                 "//soc-repo:{}/drivers/soc/qcom/qcom_ramdump".format(tv),
@@ -225,7 +225,7 @@ def _define_modules_for_target_variant(target, variant):
                 "//soc-repo:{}/drivers/pinctrl/qcom/pinctrl-msm".format(tv),
                 "//soc-repo:{}/drivers/soc/qcom/qcom_aoss".format(tv),
                ],
-               "//build/qcom_build_extensions:qtisocrepo_false": [
+               "//build/kernel/kleaf:socrepo_false": [
                   "//msm-kernel:all_headers",
                ],
         })
@@ -264,8 +264,8 @@ def _define_modules_for_target_variant(target, variant):
     defconfig = ":{}/{}_defconfig_generate_{}".format(module, tv, variant)
     if target != "sa510m" and target != "sa510m.1g":
         deps = select({
-            "//build/qcom_build_extensions:qtisocrepo_true": ["//soc-repo:all_headers"],
-            "//build/qcom_build_extensions:qtisocrepo_false": ["//msm-kernel:all_headers"],
+            "//build/kernel/kleaf:socrepo_true": ["//soc-repo:all_headers"],
+            "//build/kernel/kleaf:socrepo_false": ["//msm-kernel:all_headers"],
         })
     else:
         deps = [ kernel_header ]
@@ -309,8 +309,8 @@ def _define_modules_for_target_variant(target, variant):
 
     if target != "sa510m" and target != "sa510m.1g":
         cnss_utils_dep_list += select({
-            "//build/qcom_build_extensions:qtisocrepo_true": ["//soc-repo:all_headers"],
-            "//build/qcom_build_extensions:qtisocrepo_false": ["//msm-kernel:all_headers"],
+            "//build/kernel/kleaf:socrepo_true": ["//soc-repo:all_headers"],
+            "//build/kernel/kleaf:socrepo_false": ["//msm-kernel:all_headers"],
         })
     else:
         cnss_utils_dep_list += [ kernel_header ]
@@ -341,11 +341,11 @@ def _define_modules_for_target_variant(target, variant):
     defconfig = ":{}/{}_defconfig_generate_{}".format(module, tv, variant)
     if target != "sa510m" and target != "sa510m.1g":
         deps = select({
-            "//build/qcom_build_extensions:qtisocrepo_true": [
+            "//build/kernel/kleaf:socrepo_true": [
                 "//soc-repo:all_headers",
                 "//soc-repo:{}/drivers/soc/qcom/qmi_helpers".format(tv),
             ],
-            "//build/qcom_build_extensions:qtisocrepo_false": ["//msm-kernel:all_headers"],
+            "//build/kernel/kleaf:socrepo_false": ["//msm-kernel:all_headers"],
         })
     else:
         deps = [ kernel_header ]
@@ -370,12 +370,12 @@ def _define_modules_for_target_variant(target, variant):
     if plat_ipc_qmi_svc_enabled:
         if target != "sa510m" and target != "sa510m.1g":
             deps = select({
-                "//build/qcom_build_extensions:qtisocrepo_true": [
+                "//build/kernel/kleaf:socrepo_true": [
                     "//soc-repo:all_headers",
                     "//soc-repo:{}/drivers/soc/qcom/qmi_helpers".format(tv),
                     "//soc-repo:{}/kernel/trace/qcom_ipc_logging".format(tv),
                 ],
-                "//build/qcom_build_extensions:qtisocrepo_false": ["//msm-kernel:all_headers"],
+                "//build/kernel/kleaf:socrepo_false": ["//msm-kernel:all_headers"],
             })
         else:
             deps = [ kernel_header ]
